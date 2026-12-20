@@ -15,8 +15,23 @@
   else key = 'se';
   $('[data-status]').forEach(e => { e.textContent = H.st[key].replace('{t}', time); e.classList.toggle('open', open); });
 
+  // 本当に今使えるお得だけを案内する（年末年始は出さない）
+  const isThu = p.weekday === 'Thu', last = now >= H.dinner[1];
+  let msg = '';
+  if (key !== 'sy') {
+    if (isThu && !last) msg = H.st.nowthu;
+    else if (open && now < '19:00') msg = H.st.nowbeer;
+    else {
+      const d = new Date(day + 'T12:00:00Z'), n = (4 - d.getUTCDay() + 7) % 7 || 7;
+      d.setUTCDate(d.getUTCDate() + n);
+      const m2 = (d.getUTCMonth() + 1) * 100 + d.getUTCDate();
+      if (m2 < 1230 && m2 > 103) msg = H.st.nextthu.replace('{d}', new Intl.DateTimeFormat(document.documentElement.lang, { timeZone: 'UTC', month: 'long', day: 'numeric', weekday: 'short' }).format(d));
+    }
+  }
+  if (msg) $('[data-now]').forEach(e => { e.textContent = msg; e.hidden = false; });
+
   // 木曜の「今日です」と、期限切れのお知らせ
-  if (p.weekday === 'Thu' && key !== 'sy') $('[data-thu]').forEach(e => { e.classList.add('now'); e.querySelector('em').hidden = false; });
+  if (p.weekday === 'Thu' && key !== 'sy' && key !== 'se') $('[data-thu]').forEach(e => { e.classList.add('now'); e.querySelector('em').hidden = false; });
   $('[data-until]').forEach(e => { if (day > e.dataset.until) e.remove(); });
 
   // スマホメニュー・言語メニュー
@@ -61,5 +76,41 @@
     sync();
     const head = document.querySelector('header'), on = () => head.classList.toggle('solid', scrollY > 40);
     addEventListener('scroll', on, { passive: true }); on();
+  }
+}
+{
+  // テイクアウトの注文メモ（この端末にだけ保存。送信はしない）
+  const dlg = document.getElementById('memo');
+  if (dlg) {
+    const $ = id => document.getElementById(id), KEY = 'haruka-memo', fmt = n => n.toLocaleString('en-US');
+    let items = [];
+    try { items = JSON.parse(sessionStorage.getItem(KEY)) || []; } catch {}
+    if (!Array.isArray(items)) items = [];
+    const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+    const draw = () => {
+      items = items.filter(i => i.q > 0);
+      try { sessionStorage.setItem(KEY, JSON.stringify(items)); } catch {}
+      const count = items.reduce((s, i) => s + i.q, 0), sum = fmt(items.reduce((s, i) => s + i.q * i.p, 0));
+      $('memobar').hidden = !count; document.body.classList.toggle('has-memo', !!count);
+      $('mcount').textContent = count; $('msum').textContent = sum; $('mtotal').textContent = sum;
+      $('mlist').replaceChildren(...items.map(i => {
+        const li = el('li'), name = el('div'), q = el('div', null, 'qty');
+        name.append(el('b', i.n)); if (i.n !== i.j) { const j = el('small', i.j); j.lang = 'ja'; name.append(j); }
+        const step = (t, l, d) => { const b = el('button', t); b.type = 'button'; b.setAttribute('aria-label', l + ': ' + i.n); b.onclick = () => { i.q += d; draw(); if (!items.length) dlg.close(); }; return b; };
+        q.append(step('−', dlg.dataset.minus, -1), el('span', i.q), step('+', dlg.dataset.plus, 1));
+        li.append(name, q, el('span', fmt(i.p * i.q), 'sum')); return li;
+      }));
+    };
+    document.addEventListener('click', e => {
+      const b = e.target.closest('.add'); if (!b) return;
+      const { j, n } = b.dataset, p = Number(b.dataset.p), hit = items.find(i => i.j === j && i.p === p);
+      if (hit) { hit.q++; hit.n = n; } else items.push({ j, n, p, q: 1 });
+      b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 700); draw();
+    });
+    $('memobar').onclick = () => dlg.showModal();
+    $('mclose').onclick = () => dlg.close();
+    $('mclear').onclick = () => { items = []; draw(); dlg.close(); };
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    draw();
   }
 }
