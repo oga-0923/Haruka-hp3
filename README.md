@@ -1,5 +1,11 @@
 # Haruka-hp3
 
+## ▶ [サイトを開く](https://oga-0923.github.io/Haruka-hp3/)
+
+[ランチ](https://oga-0923.github.io/Haruka-hp3/lunch.html) ・ [ディナー](https://oga-0923.github.io/Haruka-hp3/dinner.html) ・ [テイクアウト](https://oga-0923.github.io/Haruka-hp3/takeout.html) ・ [店舗情報](https://oga-0923.github.io/Haruka-hp3/info.html) ・ [クーポン](https://oga-0923.github.io/Haruka-hp3/coupon.html)
+
+[![トップページ](docs/img/ogp.jpg)](https://oga-0923.github.io/Haruka-hp3/)
+
 インドカレー ハルカ 袋井店 ホームページのデザイン案です（前の案: `Haruka-HP2`）。
 
 Haruka-HP2 からの変更点:
