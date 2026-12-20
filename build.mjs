@@ -1,6 +1,7 @@
 // 使い方: node build.mjs  →  docs/ に 6ページ × 11言語 の HTML を書き出す（外部パッケージ不要）
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { langs, T as T0 } from './data/i18n.mjs';
 import { S } from './data/i18n-sales.mjs';
 import { shop, site, news } from './data/shop.mjs';
@@ -13,6 +14,9 @@ const PAGES = ['index', 'lunch', 'dinner', 'takeout', 'info', 'coupon'];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const num = n => Number(n).toLocaleString('en-US');
 const SERIF = { ja: ['Zen Old Mincho', 'Zen+Old+Mincho:wght@500;700'], zh: ['Noto Serif SC', 'Noto+Serif+SC:wght@500;700'], hi: ['Noto Serif Devanagari', 'Noto+Serif+Devanagari:wght@500;700'], bn: ['Noto Serif Bengali', 'Noto+Serif+Bengali:wght@500;700'], ar: ['Noto Naskh Arabic', 'Noto+Naskh+Arabic:wght@500;700'] };
+// 動画は中身が変わるとURLも変わるようにする（ブラウザに残った古い動画と混ざって再生できなくなるのを防ぐ）
+const fileVer = f => createHash('sha1').update(fs.readFileSync(OUT + f)).digest('hex').slice(0, 8);
+const filmVer = fileVer('video/hero.mp4');
 const ver = Date.now().toString(36);
 
 function makeSite(lang, li) {
@@ -68,7 +72,7 @@ function makeSite(lang, li) {
 
   const body = {
     index: () => {
-      return `<section class="hero"><video id="film" src="${R}video/hero.mp4" poster="${R}img/ph_curry.webp" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+      return `<section class="hero"><video id="film" src="${R}video/hero.mp4?v=${filmVer}" poster="${R}img/ph_curry.webp" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
       <div class="wrap"><h1>${t('h1').replaceAll('|', '<br>')}</h1><div class="copy"><p class="lead">${t('lead')}</p>${status()}<p class="go"><a class="btn" href="dinner.html">${t('seemenu')}</a>${callBtn('line')}</p></div></div>
       <button id="filmbtn" data-pause="${t('pause')}" data-play="${t('play')}" aria-label="${t('pause')}"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path class="i1" d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/><path class="i2" d="M8 5v14l11-7z"/></svg></button></section>
     <section class="band doors"><div class="wrap"><h2>${t('menu')}</h2><ul>${[['lunch', 'ph_cheese', 'ml'], ['dinner', 'ph_tandoor', 'md'], ['takeout', 'ph_table', 'mt']].map(([p, f, d]) => `<li><a href="${p}.html"><span class="pic">${img(f, '', 1280, 720)}</span><b>${t(p)}</b><span>${t(d)}</span><u>${t('seemenu')}</u></a></li>`).join('')}</ul></div></section>

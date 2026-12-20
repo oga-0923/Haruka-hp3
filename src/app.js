@@ -70,6 +70,9 @@
   const v = document.getElementById('film'), b = document.getElementById('filmbtn');
   if (v) {
     const sync = () => { b.classList.toggle('stopped', v.paused); b.setAttribute('aria-label', v.paused ? b.dataset.play : b.dataset.pause); };
+    // 読み込みに失敗したら、キャッシュを避けて一度だけ読み直す
+    const retry = () => { v.removeEventListener('error', retry); const u = new URL(v.currentSrc || v.src); u.searchParams.set('r', Date.now()); v.src = u.href; v.play().catch(sync); };
+    if (v.error) retry(); else v.addEventListener('error', retry);
     v.addEventListener('play', sync); v.addEventListener('pause', sync);
     b.addEventListener('click', () => { if (v.paused) v.play().catch(sync); else v.pause(); });
     if (!matchMedia('(prefers-reduced-motion:reduce)').matches && !navigator.connection?.saveData) v.play().catch(sync);
