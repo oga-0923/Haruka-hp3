@@ -69,5 +69,5 @@ Haruka-HP2 からの変更点:
 
 - 設定は `netlify.toml` にあります。GitHub の main に取り込むと、Netlify が自動で作り直して公開します。
 - 公開URLは自動で入ります（独自ドメインを設定すれば、そのURL）。`data/shop.mjs` を直す必要はありません。独自ドメインを設定したあとは、Netlify で一度作り直して（Trigger deploy）ください。
-- 検索に出すとき: `data/shop.mjs` の `LAUNCH` を `true` にして main に取り込みます。`sitemap.xml` と `robots.txt` も自動で作られます。検索に出るのは Netlify の本番だけで、GitHub Pages の確認用ページは出ません。
+- 検索に出す設定は `data/shop.mjs` の `LAUNCH`（今は `true`。止めるときは `false`）です。Google Search Console の確認コードは同じファイルの `GOOGLE_VERIFY` に入れます。`sitemap.xml` と `robots.txt` も自動で作られます。検索に出るのは Netlify の本番だけで、GitHub Pages の確認用ページは出ません。
 - Netlify の無料プランは月300クレジット。公開1回で15、通信1GBで20を使い、使い切ると翌月までサイトが止まります。変更はまとめて反映してください。
