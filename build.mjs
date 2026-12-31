@@ -82,7 +82,7 @@ function makeSite(lang, li) {
       <li data-thu><p class="when">${t('thu')} <em hidden>${t('today')}</em></p><p class="big"><bdi>20%<small>OFF</small></bdi></p><p>${t('thud')}</p></li>
       <li><p class="when">${t('beer')}</p><p class="big"><bdi>25%<small>OFF</small></bdi></p><p>${t('beerd')}</p></li>
       <li><p class="when">${t('cash')}</p><p class="big"><bdi>10%<small>OFF</small></bdi></p><p>${t('cashd')}</p><a class="more" href="coupon.html">${t('usecoupon')}</a></li></ul></div></section>
-    <section class="full">${img('spices', '', 1280, 720)}<div class="wrap"><div><h2>${t('about')}</h2><p>${t('aboutd')}</p><a class="btn line" href="info.html#story">${t('watch')}</a></div></div></section>
+    <section class="full">${img('spices', '', 1280, 720)}<div class="wrap"><div><h2>${t('about')}</h2><p>${t('aboutd')}</p></div></div></section>
     <section class="band how"><div class="wrap"><h2>${t('how')}</h2><ol class="steps">
       <li><h3>${t('how1')}</h3>${chips(M.setCurries)}</li><li><h3>${t('how2')}</h3>${spice()}</li><li><h3>${t('how3')}</h3><p>${t('how3d')}</p>${img('plane_nan')}</li></ol></div></section>
     <section class="party">${img('ph_table', '', 1280, 720)}<div><h2>${t('party')}</h2><p>${t('partyd')}</p><p><strong>${t('partyr')}</strong></p><p class="go"><a class="btn" href="dinner.html#party">${t('seemenu')}</a>${callBtn('line')}</p></div></section>
@@ -119,9 +119,7 @@ function makeSite(lang, li) {
     },
 
     info: () => `${top('shop', `${status()}<p class="go">${callBtn()}</p>`, 'top_img23')}
-    <section class="band"><div class="wrap cols two"><div>${facts()}</div><div>${img('shop_fukuroi', t('shop'), 768, 768)}</div></div><div class="wrap mapbox">${mapFrame()}<a class="btn" href="${mapHref}" target="_blank" rel="noopener">${t('openmap')}</a></div></section>
-    <section class="band options" id="story"><div class="wrap"><h2>${t('omoi')}</h2><p>${t('omoid')}</p><ul class="videos">${[['top', 'tandoor', 'v0'], ...[1, 2, 3, 4, 5].map(n => ['omoi' + n, 'v' + n, 'v' + n])].map(([f, p, k]) => `<li><video src="${R}video/${f}.mp4" poster="${R}img/${p}.webp" controls preload="none" playsinline width="1280" height="720" aria-label="${t(k)}"></video><h3>${t(k)}</h3></li>`).join('')}</ul></div></section>
-    <section class="band"><div class="wrap"><h2>${t('anjo')}</h2><p>${t('anjod')}</p><p><a href="tel:${shop.anjoTel.replace(/-/g, '')}"><bdi>${shop.anjoTel}</bdi></a></p><a class="btn" href="${shop.anjoUrl}" target="_blank" rel="noopener">${t('site')}</a></div></section>`,
+    <section class="band"><div class="wrap cols two"><div>${facts()}</div><div>${img('shop_fukuroi', t('shop'), 768, 768)}</div></div><div class="wrap mapbox">${mapFrame()}<a class="btn" href="${mapHref}" target="_blank" rel="noopener">${t('openmap')}</a></div></section>`,
 
     coupon: () => `<section class="top cp"><div class="wrap"><h1>${t('coupon')}</h1><p class="lead">${t('cpt')}</p>
       <div class="ticket" lang="ja" dir="ltr"><div><p>インドカレー ハルカ 袋井店</p><p class="big">10%<small>OFF</small></p><p><b>ホームページ限定クーポン</b></p></div><ul><li>ランチ</li><li>ディナー</li><li>ディナーテイクアウト</li><li>現金払いのみ</li></ul></div></div></section>
@@ -167,4 +165,7 @@ langs.forEach(([l], i) => makeSite(l, i));
 fs.copyFileSync(new URL('./src/style.css', import.meta.url), OUT + 'style.css');
 fs.copyFileSync(new URL('./src/app.js', import.meta.url), OUT + 'app.js');
 fs.writeFileSync(OUT + '.nojekyll', '');
+// 正式公開（noindex: false）のときだけ、検索エンジン向けのページ一覧を作る
+fs.rmSync(OUT + 'sitemap.xml', { force: true });
+if (!site.noindex && site.baseUrl) fs.writeFileSync(OUT + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${langs.flatMap(([l]) => PAGES.map(p => `<url><loc>${site.baseUrl}${l === 'ja' ? '' : l + '/'}${p === 'index' ? '' : p + '.html'}</loc></url>`)).join('\n')}\n</urlset>\n`);
 console.log(`${langs.length * PAGES.length} ページを docs/ に書き出しました`);
