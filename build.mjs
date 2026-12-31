@@ -4,7 +4,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { langs, T as T0 } from './data/i18n.mjs';
 import { S } from './data/i18n-sales.mjs';
-import { shop, site, news } from './data/shop.mjs';
+import { shop, site, news, GOOGLE_VERIFY } from './data/shop.mjs';
 import * as M from './data/menu.mjs';
 
 const T = { ...T0, ...S };
@@ -124,6 +124,7 @@ function makeSite(lang, li) {
 
   const st = Object.fromEntries(['so', 'sn', 'se', 'sc', 'sy', 'nowtake'].map(k => [k, T[k][li]]));
   const ld = { '@context': 'https://schema.org', '@type': 'Restaurant', name: 'インドカレー ハルカ 袋井店', servesCuisine: ['Indian', 'Nepali'], telephone: '+81-538-44-4478',
+    url: site.baseUrl, image: site.baseUrl + 'img/ogp.jpg', hasMenu: site.baseUrl + 'dinner.html', hasMap: mapHref,
     address: { '@type': 'PostalAddress', postalCode: '437-0038', addressRegion: '静岡県', addressLocality: '袋井市', streetAddress: '大門14-10', addressCountry: 'JP' },
     openingHoursSpecification: ['lunch', 'dinner'].map(k => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: shop[k][0], closes: shop[k][1] })) };
 
@@ -134,7 +135,7 @@ function makeSite(lang, li) {
     const html = `<!DOCTYPE html>
 <html style="--serif:'${SERIF[lang]?.[0] ?? 'Cormorant'}'" lang="${lang === 'zh' ? 'zh-Hans' : lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${title}</title><meta name="description" content="${t('lead')}">${site.noindex ? '<meta name="robots" content="noindex">' : ''}
+<title>${title}</title><meta name="description" content="${t('lead')}">${site.noindex ? '<meta name="robots" content="noindex">' : ''}${GOOGLE_VERIFY ? `<meta name="google-site-verification" content="${esc(GOOGLE_VERIFY)}">` : ''}
 <meta property="og:title" content="${title}"><meta property="og:description" content="${t('lead')}"><meta property="og:type" content="website">${seo}
 <meta name="theme-color" content="#1d0a0b"><link rel="icon" href="${R}img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
