@@ -12,6 +12,6 @@ const url = env.NETLIFY === 'true' ? (live ? env.URL : env.DEPLOY_PRIME_URL) : '
 export const LAUNCH = true;   // 検索に出す。止めるときは false にする。検索に出るのは Netlify の本番だけ
 export const site = { baseUrl: url.replace(/\/$/, '') + '/', noindex: !(LAUNCH && live) };
 // Google Search Console の「HTML タグ」に出る content="..." の中身。空なら出力しない
-export const GOOGLE_VERIFY = '';
+export const GOOGLE_VERIFY = 'id21ATsg-SVzDWFD0sFKiIGpr5hcWJnTX6Q0ScHErC4';
 // お知らせ: [日付, data/i18n.mjs のキー, 表示終了日（この日まで表示。なければ null）]
 export const news = [['2026.05.05', 'n3', null]];
