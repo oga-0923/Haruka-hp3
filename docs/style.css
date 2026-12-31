@@ -83,14 +83,12 @@ header .wrap{display:flex;align-items:center;gap:26px;min-height:76px}
 .doors u,.more{color:var(--chili)}
 
 .deals{background:var(--wine);color:#fff;padding-block:clamp(60px,8vw,110px)}
-.deals ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.deals li{padding-inline:clamp(18px,3vw,44px);display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.deals li:first-child{padding-inline-start:0}
-.deals li+li{border-inline-start:1px solid var(--dline)}
-.deals .big,.deals .more{color:var(--gold)}
-.when{font-weight:700;font-size:1.08rem}
-.when em{font-style:normal;background:var(--gold);color:var(--night);padding:2px 10px;margin-inline-start:8px}
-
+.deals .wrap{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.deals h2+p{max-width:34em}.deals .btn{margin-top:22px}
+.deals .big{color:var(--gold);font-size:clamp(5rem,12vw,9rem)}
+.when{font-weight:700;font-size:1.08rem;margin-top:10px}
+.off10,.moff{font-weight:700;color:var(--chili)}.moff{font-size:.95rem;margin-bottom:16px}
+.nf{min-height:100vh;display:grid;place-items:center;text-align:center;background:var(--night);color:#fff}.nf main{display:grid;gap:18px;padding:24px}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,5vw,72px)}
 .steps h3{margin-bottom:20px}
 .steps img{width:100%;max-width:300px;margin:18px auto 0}
@@ -170,13 +168,6 @@ header .wrap{display:flex;align-items:center;gap:26px;min-height:76px}
 .minis li{line-height:1.5;font-weight:500}
 .options :is(.minis,.dish) img{mix-blend-mode:multiply}
 
-.cp{background:radial-gradient(60% 90% at 50% 50%,#6a1b1a,#3b0e12 60%,#1d0a0b)}.cp::after{display:none}
-.cp .wrap{justify-items:center;text-align:center}
-.ticket{width:min(680px,100%);margin-top:20px;background:#fff;color:var(--ink);display:grid;grid-template-columns:1fr 210px;align-items:center;box-shadow:0 30px 60px #0007}
-.ticket>div{padding:38px 18px}.ticket .big{color:var(--chili);font-size:clamp(4.4rem,14vw,6.6rem)}
-.ticket p:first-child{font:700 1.15rem var(--disp)}
-.ticket ul{border-inline-start:1px dashed var(--mute);padding:26px 14px;display:grid;gap:10px;font-weight:500;height:100%;align-content:center}
-.terms{display:grid}.terms li{padding-block:16px;border-top:1px solid var(--line)}
 
 footer{background:var(--night);color:#fff;padding-block:72px 32px}
 footer .wrap:first-child{display:grid;grid-template-columns:1.3fr 1.3fr auto;gap:40px}
@@ -247,12 +238,11 @@ footer a{text-decoration:none;padding-block:5px}footer a:hover{text-decoration:u
   .hero .wrap{gap:18px;padding-bottom:34px}
   .hero:lang(ja) h1{top:92px;font-size:clamp(1.9rem,5.4svh,2.9rem)}
   .copy .btn{padding-inline:22px}#filmbtn{bottom:auto;top:76px;inset-inline-end:auto;inset-inline-start:20px}
-  .doors ul,.deals ul,.steps,.cols,.cols.two,.party,.photos{grid-template-columns:minmax(0,1fr)}
+  .doors ul,.deals .wrap,.steps,.cols,.cols.two,.party,.photos{grid-template-columns:minmax(0,1fr)}
   .full>img{min-height:540px}
   .full::after,.full.right::after,[dir=rtl] .full:nth-of-type(n)::after{background:linear-gradient(#1d0a0b1a 20%,#1d0a0bf2 72%)}
   .full .wrap{align-self:end;padding-block:0 48px}.full.right .wrap>div{justify-self:start}
   .doors img{height:230px}.doors ul{gap:48px}
-  .deals li{padding:26px 0!important}.deals li+li{border-inline-start:0;border-top:1px solid var(--dline)}
   .steps{gap:56px}
   .top{min-height:320px}.top::after,[dir=rtl] .top::after{background:linear-gradient(#1d0a0b66,#1d0a0be0 75%)}
   .top .wrap{padding-block:90px 36px}.cp .wrap{padding-top:44px}
@@ -261,7 +251,6 @@ footer a{text-decoration:none;padding-block:5px}footer a:hover{text-decoration:u
   .dish h4{font-size:1.05rem}.price b{font-size:1.5rem}
   .finder{top:64px}.finder .wrap{flex-direction:column-reverse;align-items:stretch;gap:0;padding-top:12px}#q{width:100%}
   .pick{grid-template-columns:minmax(0,1fr)}.minis{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-  .ticket{grid-template-columns:1fr}.ticket ul{border:0;border-top:1px dashed var(--mute);height:auto}.ticket>div{padding-bottom:20px}
   .feat{grid-template-columns:minmax(0,1fr);margin-bottom:56px}.strip,.scene ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}
   .minis{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
   #memobar{bottom:calc(58px + env(safe-area-inset-bottom))}#memo{padding:22px}#mlist li{grid-template-columns:1fr auto;gap:8px}.sum{grid-column:2}

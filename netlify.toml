@@ -1,0 +1,36 @@
+# Netlify の設定。main に取り込まれると、自動で作り直して公開する
+[build]
+  command = "node build.mjs"
+  publish = "docs"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# 廃止したクーポンページ。古いリンクから来た人をテイクアウトへ案内する
+[[redirects]]
+  from = "/coupon.html"
+  to = "/takeout.html"
+  status = 301
+
+[[redirects]]
+  from = "/:lang/coupon.html"
+  to = "/:lang/takeout.html"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# 写真と映像は再読み込みを減らし、無料枠の通信量を節約する
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/video/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"

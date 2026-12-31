@@ -1,4 +1,4 @@
-// 使い方: node build.mjs  →  docs/ に 6ページ × 11言語 の HTML を書き出す（外部パッケージ不要）
+// 使い方: node build.mjs  →  docs/ に 5ページ × 11言語 の HTML を書き出す（外部パッケージ不要）
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -10,7 +10,7 @@ import * as M from './data/menu.mjs';
 const T = { ...T0, ...S };
 for (const [k, v] of Object.entries(T)) if (v.length !== langs.length) throw new Error('言語数が合いません: ' + k);
 const OUT = new URL('./docs/', import.meta.url).pathname;
-const PAGES = ['index', 'lunch', 'dinner', 'takeout', 'info', 'coupon'];
+const PAGES = ['index', 'lunch', 'dinner', 'takeout', 'info'];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const num = n => Number(n).toLocaleString('en-US');
 const SERIF = { ja: ['Zen Old Mincho', 'Zen+Old+Mincho:wght@500;700'], zh: ['Noto Serif SC', 'Noto+Serif+SC:wght@500;700'], hi: ['Noto Serif Devanagari', 'Noto+Serif+Devanagari:wght@500;700'], bn: ['Noto Serif Bengali', 'Noto+Serif+Bengali:wght@500;700'], ar: ['Noto Naskh Arabic', 'Noto+Naskh+Arabic:wght@500;700'] };
@@ -78,10 +78,7 @@ function makeSite(lang, li) {
     <section class="band doors"><div class="wrap"><h2>${t('menu')}</h2><ul>${[['lunch', 'ph_cheese', 'ml'], ['dinner', 'ph_tandoor', 'md'], ['takeout', 'ph_table', 'mt']].map(([p, f, d]) => `<li><a href="${p}.html"><span class="pic">${img(f, '', 1280, 720)}</span><b>${t(p)}</b><span>${t(d)}</span><u>${t('seemenu')}</u></a></li>`).join('')}</ul></div></section>
     <section class="full right">${img('ph_naan', '', 1280, 720)}<div class="wrap"><div><h2>${t('naanh')}</h2><p>${t('naanhome')}</p></div></div></section>
     <section class="band scene"><div class="wrap"><h2>${t('scene')}</h2><ul>${[['sc1', 'tandori_dinner', 'dinner.html#s-dinner_special', 'dinner_special'], ['sc2', 'pair_dinner', 'dinner.html#s-pair_dinner', 'pair_dinner'], ['sc3', 'child_set', 'dinner.html#s-child_set', 'child_set'], ['sc4', 'mix_grill', 'dinner.html#party', '']].map(([k, f, h, id]) => { const s = M.dinnerSets.find(x => x.img === id); return `<li><a href="${h}">${img(id || f)}<b>${t(k)}</b>${s ? `<span${dl}>${nm(s.name)}</span>` : `<span>${t('party')}</span>`}</a></li>`; }).join('')}</ul></div></section>
-    <section class="deals"><div class="wrap"><h2>${t('deals')}</h2><ul>
-      <li data-thu><p class="when">${t('thu')} <em hidden>${t('today')}</em></p><p class="big"><bdi>20%<small>OFF</small></bdi></p><p>${t('thud')}</p></li>
-      <li><p class="when">${t('beer')}</p><p class="big"><bdi>25%<small>OFF</small></bdi></p><p>${t('beerd')}</p></li>
-      <li><p class="when">${t('cash')}</p><p class="big"><bdi>10%<small>OFF</small></bdi></p><p>${t('cashd')}</p><a class="more" href="coupon.html">${t('usecoupon')}</a></li></ul></div></section>
+    <section class="deals"><div class="wrap"><div><h2>${t('tkh')}</h2><p>${t('tkd')}</p><p class="when">${hoursTxt('dinner')}</p><a class="btn" href="takeout.html">${t('seemenu')}</a></div><p class="big"><bdi>10%<small>OFF</small></bdi></p></div></section>
     <section class="full">${img('spices', '', 1280, 720)}<div class="wrap"><div><h2>${t('about')}</h2><p>${t('aboutd')}</p></div></div></section>
     <section class="band how"><div class="wrap"><h2>${t('how')}</h2><ol class="steps">
       <li><h3>${t('how1')}</h3>${chips(M.setCurries)}</li><li><h3>${t('how2')}</h3>${spice()}</li><li><h3>${t('how3')}</h3><p>${t('how3d')}</p>${img('plane_nan')}</li></ol></div></section>
@@ -107,28 +104,25 @@ function makeSite(lang, li) {
       const bento = (v, when) => `<li class="set pick"><div><h3>${t('bento')}</h3><p class="price">${addBtn(`スペシャル弁当（${when === 'lunch' ? 'ランチ' : 'ディナー'}）`, lang === 'ja' ? `スペシャル弁当（${when === 'lunch' ? 'ランチ' : 'ディナー'}）` : `Special bento (${when})`, v, yen(v))}</p></div><p>${t('bentod')}</p></li>`;
       const take = gl.map(g => ({ ...g, items: g.items.filter(i => i.take) }));
       return `${top('takeout', `<p class="lead">${t('order')}</p><p>${t('noset')}</p>${status()}<p class="go">${callBtn()}</p>`, 'ph_naan')}
-      <section class="band"><div class="wrap"><p class="memoi">${t('memoi')}</p><h2>${t('tl')}</h2>${note()}<p>${hoursTxt('lunch')}　${t('tincl')}<br>${t('tadd')}<br>${t('tnoc')}</p><ul class="picks">${[...M.takeLunch].reverse().map(x => tl(x, 'lunch')).join('')}${bento('864', 'lunch')}</ul>
+      <section class="band"><div class="wrap"><p class="memoi">${t('memoi')}</p><h2>${t('tl')}</h2>${note()}<p>${hoursTxt('lunch')}　${t('tincl')}<br>${t('tadd')}</p><ul class="picks">${[...M.takeLunch].reverse().map(x => tl(x, 'lunch')).join('')}${bento('864', 'lunch')}</ul>
         <h3>${t('single')}</h3><ul class="dishes">${M.takeLunchSingles.map(i => card(i, true)).join('')}</ul></div></section>
-      <section class="band options"><div class="wrap"><h2>${t('td')}</h2><p>${hoursTxt('dinner')}　${t('tincl')}<br>${t('tadd')}</p><ul class="picks">${tl(['', ...M.takeDinner], 'dinner')}${bento('972', 'dinner')}</ul></div></section>
+      <section class="band options"><div class="wrap"><h2>${t('td')}</h2><p class="off10">${t('tkp')}</p><p>${hoursTxt('dinner')}　${t('tincl')}<br>${t('tadd')}</p><ul class="picks">${tl(['', ...M.takeDinner], 'dinner')}${bento('972', 'dinner')}</ul></div></section>
       ${naanUp(M.takeNaanSwap)}
       <section class="band options"><div class="wrap cols two"><div><h3>${t('spice')}</h3>${spice()}</div><div><h3>${t('drink')}</h3><p><bdi>M ${yen('216')} / L ${yen('324')}</bdi></p>${chips(M.takeDrinks)}<div class="price beers">${M.takeBeer.map(x => addBtn(x.name.ja, lang === 'ja' ? x.name.ja : x.name.en, x.v, `<i>${nm(x.name)}</i>${yen(x.v)}`)).join('')}</div></div></div></section>
       ${finder(take.map(g => g.id))}
-      <section class="band"><div class="wrap"><h2>${t('td')} — ${t('single')}</h2>${none()}${take.map(g => group(g.id, g.items, true)).join('')}${note()}</div></section>
+      <section class="band"><div class="wrap"><h2>${t('td')} — ${t('single')}</h2><p class="off10">${t('tkp')}</p>${none()}${take.map(g => group(g.id, g.items, true)).join('')}${note()}</div></section>
       <button type="button" id="memobar" hidden><span>${t('memo')} <b id="mcount"></b></span><b id="msum"></b></button>
-      <dialog id="memo" aria-labelledby="mh" data-minus="${t('minus')}" data-plus="${t('plus1')}"><h2 id="mh">${t('memo')}</h2><p>${t('memoh')}</p><ul id="mlist"></ul><p class="mtotal"><span>${t('total')}</span><b id="mtotal"></b></p>${callBtn()}<p class="mfoot"><button type="button" id="mclear">${t('clear')}</button><button type="button" id="mclose">${t('close')}</button></p></dialog>`;
+      <dialog id="memo" aria-labelledby="mh" data-minus="${t('minus')}" data-plus="${t('plus1')}"><h2 id="mh">${t('memo')}</h2><p>${t('memoh')}</p><ul id="mlist"></ul><p class="mtotal"><span>${t('total')}</span><b id="mtotal"></b></p><p class="moff">${t('tkp')}</p>${callBtn()}<p class="mfoot"><button type="button" id="mclear">${t('clear')}</button><button type="button" id="mclose">${t('close')}</button></p></dialog>`;
     },
 
     info: () => `${top('shop', `${status()}<p class="go">${callBtn()}</p>`, 'top_img23')}
     <section class="band"><div class="wrap cols two"><div>${facts()}</div><div>${img('shop_fukuroi', t('shop'), 768, 768)}</div></div><div class="wrap mapbox">${mapFrame()}<a class="btn" href="${mapHref}" target="_blank" rel="noopener">${t('openmap')}</a></div></section>`,
 
-    coupon: () => `<section class="top cp"><div class="wrap"><h1>${t('coupon')}</h1><p class="lead">${t('cpt')}</p>
-      <div class="ticket" lang="ja" dir="ltr"><div><p>インドカレー ハルカ 袋井店</p><p class="big">10%<small>OFF</small></p><p><b>ホームページ限定クーポン</b></p></div><ul><li>ランチ</li><li>ディナー</li><li>ディナーテイクアウト</li><li>現金払いのみ</li></ul></div></div></section>
-      <section class="band"><div class="wrap narrow"><h2>${t('cpr')}</h2><ul class="terms">${['cpf', 'tnoc', 'cp1', 'cp2', 'cp3'].map(k => `<li>${t(k)}</li>`).join('')}</ul></div></section>`,
   };
 
   const langMenu = p => `<details class="lang"><summary aria-label="${t('language')}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>${esc(langs[li][1])}</span></summary><ul>${langs.map(([c, n]) => `<li><a href="${R}${c === 'ja' ? '' : c + '/'}${p}.html" hreflang="${c}" lang="${c}" data-lang="${c}"${c === lang ? ' aria-current="true"' : ''}>${n}</a></li>`).join('')}</ul></details>`;
 
-  const st = Object.fromEntries(['so', 'sn', 'se', 'sc', 'sy', 'nowthu', 'nowbeer', 'nextthu'].map(k => [k, T[k][li]]));
+  const st = Object.fromEntries(['so', 'sn', 'se', 'sc', 'sy', 'nowtake'].map(k => [k, T[k][li]]));
   const ld = { '@context': 'https://schema.org', '@type': 'Restaurant', name: 'インドカレー ハルカ 袋井店', servesCuisine: ['Indian', 'Nepali'], telephone: '+81-538-44-4478',
     address: { '@type': 'PostalAddress', postalCode: '437-0038', addressRegion: '静岡県', addressLocality: '袋井市', streetAddress: '大門14-10', addressCountry: 'JP' },
     openingHoursSpecification: ['lunch', 'dinner'].map(k => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: shop[k][0], closes: shop[k][1] })) };
@@ -153,7 +147,7 @@ function makeSite(lang, li) {
 <button id="burger" aria-expanded="false" aria-controls="nav">${t('menu')}</button></div></header>
 <main>${body[p]()}</main>
 <footer><div class="wrap"><div><b class="mark" lang="ja">ハルカ</b><p>${t('shop')}<br>${t('addr')}</p></div><nav aria-label="footer">${PAGES.map(q => `<a href="${q}.html">${t(q === 'index' ? 'home' : q)}</a>`).join('')}</nav><p><a class="ftel" href="${telHref}"><bdi>${shop.tel}</bdi></a><br>${t('closed')}: ${t('tue')}</p></div><p class="wrap copyr">© ${t('shop')}</p></footer>
-<nav class="bar" aria-label="quick"><a href="${telHref}">${t('call')}</a><a href="${mapHref}" target="_blank" rel="noopener">${t('map')}</a><a href="coupon.html">${t('coupon')}</a></nav>
+<nav class="bar" aria-label="quick"><a href="${telHref}">${t('call')}</a><a href="${mapHref}" target="_blank" rel="noopener">${t('map')}</a><a href="takeout.html">${t('takeout')}</a></nav>
 <script>window.HARUKA=${JSON.stringify({ lunch: shop.lunch, dinner: shop.dinner, st }).replace(/</g, '\\u003c')}</script><script src="${R}app.js?v=${ver}"></script>
 </body></html>`;
     const f = path.join(OUT, lang === 'ja' ? '' : lang, p + '.html');
@@ -165,7 +159,13 @@ langs.forEach(([l], i) => makeSite(l, i));
 fs.copyFileSync(new URL('./src/style.css', import.meta.url), OUT + 'style.css');
 fs.copyFileSync(new URL('./src/app.js', import.meta.url), OUT + 'app.js');
 fs.writeFileSync(OUT + '.nojekyll', '');
-// 正式公開（noindex: false）のときだけ、検索エンジン向けのページ一覧を作る
-fs.rmSync(OUT + 'sitemap.xml', { force: true });
-if (!site.noindex && site.baseUrl) fs.writeFileSync(OUT + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${langs.flatMap(([l]) => PAGES.map(p => `<url><loc>${site.baseUrl}${l === 'ja' ? '' : l + '/'}${p === 'index' ? '' : p + '.html'}</loc></url>`)).join('\n')}\n</urlset>\n`);
+// 見つからないページ。どの階層で出ても崩れないよう、リンクは絶対URLにする
+fs.writeFileSync(OUT + '404.html', `<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${T.nf[0]} | ${T.shop[0]}</title><link rel="icon" href="${site.baseUrl}img/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="${site.baseUrl}style.css?v=${ver}"></head>
+<body class="nf"><main><b class="mark">ハルカ</b><h1>${T.nf[0]}</h1><p lang="en">${T.nf[1]}</p><p><a class="btn" href="${site.baseUrl}">${T.home[0]} / ${T.home[1]}</a></p></main></body></html>`);
+// 正式公開のときだけ、検索エンジン向けのページ一覧を作る
+for (const f of ['sitemap.xml', 'robots.txt']) fs.rmSync(OUT + f, { force: true });
+if (!site.noindex) {
+  fs.writeFileSync(OUT + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${langs.flatMap(([l]) => PAGES.map(p => `<url><loc>${site.baseUrl}${l === 'ja' ? '' : l + '/'}${p === 'index' ? '' : p + '.html'}</loc></url>`)).join('\n')}\n</urlset>\n`);
+  fs.writeFileSync(OUT + 'robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.baseUrl}sitemap.xml\n`);
+}
 console.log(`${langs.length * PAGES.length} ページを docs/ に書き出しました`);
