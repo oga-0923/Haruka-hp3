@@ -15,23 +15,10 @@
   else key = 'se';
   $('[data-status]').forEach(e => { e.textContent = H.st[key].replace('{t}', time); e.classList.toggle('open', open); });
 
-  // 本当に今使えるお得だけを案内する（年末年始は出さない）
-  const isThu = p.weekday === 'Thu', last = now >= H.dinner[1];
-  let msg = '';
-  if (key !== 'sy') {
-    if (isThu && !last) msg = H.st.nowthu;
-    else if (open && now < '19:00') msg = H.st.nowbeer;
-    else {
-      const d = new Date(day + 'T12:00:00Z'), n = (4 - d.getUTCDay() + 7) % 7 || 7;
-      d.setUTCDate(d.getUTCDate() + n);
-      const m2 = (d.getUTCMonth() + 1) * 100 + d.getUTCDate();
-      if (m2 < 1230 && m2 > 103) msg = H.st.nextthu.replace('{d}', new Intl.DateTimeFormat(document.documentElement.lang, { timeZone: 'UTC', month: 'long', day: 'numeric', weekday: 'short' }).format(d));
-    }
-  }
-  if (msg) $('[data-now]').forEach(e => { e.textContent = msg; e.hidden = false; });
+  // 夜の営業中だけ、テイクアウト10%引きを案内する（年末年始は出さない）
+  if (open && now >= H.dinner[0]) $('[data-now]').forEach(e => { e.textContent = H.st.nowtake.replace('{t}', H.dinner[1]); e.hidden = false; });
 
-  // 木曜の「今日です」と、期限切れのお知らせ
-  if (p.weekday === 'Thu' && key !== 'sy' && key !== 'se') $('[data-thu]').forEach(e => { e.classList.add('now'); e.querySelector('em').hidden = false; });
+  // 期限切れのお知らせを消す
   $('[data-until]').forEach(e => { if (day > e.dataset.until) e.remove(); });
 
   // スマホメニュー・言語メニュー
