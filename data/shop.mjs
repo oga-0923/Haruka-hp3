@@ -5,8 +5,6 @@ export const shop = {
   dinner: ['17:30', '22:00'],
   mapQuery: '静岡県袋井市大門14-10 インドカレー ハルカ',
   payments: ['PayPay', '楽天ペイ', 'd払い', 'au PAY', 'VISA', 'Mastercard', 'American Express'],
-  anjoTel: '0566-74-4626',
-  anjoUrl: 'https://www.indiacurry-haruka.com/',
 };
 export const site = {
   baseUrl: 'https://oga-0923.github.io/Haruka-hp3/',     // 公開URLが決まったら入れる（例 'https://example.com/'）。hreflang・canonical・SNS画像に使う
